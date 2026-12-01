@@ -19,22 +19,6 @@ function updateMusicButton() {
     musicToggle.textContent = bgMusic.paused ? "♪ Música (Pausa)" : "♪ Música (Activa)";
 }
 
-if (bgMusic) {
-    bgMusic.addEventListener("ended", () => {
-        const nextCount = getPlayCount() + 1;
-        setPlayCount(nextCount);
-
-        if (nextCount < MAX_PLAYS) {
-            bgMusic.currentTime = 0;
-            bgMusic.play().then(updateMusicButton).catch(updateMusicButton);
-        } else {
-            localStorage.setItem("gradMusicPlaying", "false");
-            localStorage.setItem("gradMusicTime", "0");
-            updateMusicButton();
-        }
-    });
-}
-
 function startMusic() {
     if (!bgMusic) return Promise.resolve();
     bgMusic.volume = 0.65;
@@ -46,6 +30,22 @@ function startMusic() {
         .catch(() => {
             updateMusicButton();
         });
+}
+
+if (bgMusic) {
+    bgMusic.addEventListener("ended", () => {
+        const nextCount = getPlayCount() + 1;
+        setPlayCount(nextCount);
+
+        if (nextCount <= MAX_PLAYS) {
+            bgMusic.currentTime = 0;
+            bgMusic.play().then(updateMusicButton).catch(updateMusicButton);
+        } else {
+            localStorage.setItem("gradMusicPlaying", "false");
+            localStorage.setItem("gradMusicTime", "0");
+            updateMusicButton();
+        }
+    });
 }
 
 if (musicToggle && bgMusic) {
