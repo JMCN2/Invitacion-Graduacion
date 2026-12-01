@@ -203,9 +203,11 @@ body {
 
 /* Imagen responsive de la Unidad Educativa */
 .school-figure {
-    width: 100%;
-    margin: 0 0 18px 0;
+    width: 60%;
+    height: auto;
+    margin: 0 auto 18px;
     border-radius: 12px;
+    object-position: center;
     overflow: hidden;
     border: 1.5px solid var(--dorado);
     background: var(--rosa-champagne);
@@ -217,7 +219,6 @@ body {
     width: 100%;
     max-width: 100%;
     height: auto;
-    max-height: 320px;
     object-fit: cover;
 }
 

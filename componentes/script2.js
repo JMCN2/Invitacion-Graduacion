@@ -128,11 +128,7 @@
 
         input.value = "";
 
-        const savedName = localStorage.getItem("gradRsvpName");
-        if (savedName) {
-            feedback.textContent = `¡Gracias, ${savedName}! Tu asistencia ya quedó registrada.`;
-        }
-
+        
         form.addEventListener("submit", async (e) => {
             e.preventDefault();
             const fullName = input.value.trim().replace(/\s+/g, " ");
