@@ -1,5 +1,5 @@
 (function () {
-    // 12 de diciembre de 2026 a las 08:30 AM (Año, Mes 0-11, Día, Hora, Minuto)
+    // Sábado 12 de diciembre de 2026 a las 08:30 AM (Año, Mes 0-11, Día, Hora, Minuto)
     const TARGET_DATE = new Date(2026, 11, 12, 8, 30, 0).getTime();
     const MAX_PLAYS = 2;
 
@@ -39,14 +39,16 @@
         audio.volume = 0.65;
 
         function getPlayCount() {
-            return parseInt(localStorage.getItem("gradMusicPlays")||"0", 10)||0;
+            return parseInt(localStorage.getItem("gradMusicPlays") || "0", 10) || 0;
         }
 
         function setPlayCount(count) {
             localStorage.setItem("gradMusicPlays", String(count));
         }
 
-        const shouldPlay = localStorage.getItem("gradMusicPlaying") === "true" && getPlayCount()<MAX_PLAYS;
+        const shouldPlay =
+            localStorage.getItem("gradMusicPlaying") === "true" &&
+            getPlayCount() < MAX_PLAYS;
         const savedTime = parseFloat(localStorage.getItem("gradMusicTime") || "0");
 
         function updateBtn() {
@@ -54,18 +56,18 @@
         }
 
         audio.addEventListener("ended", () => {
-            const nextCount=getPlayCount() +1;
+            const nextCount = getPlayCount() + 1;
             setPlayCount(nextCount);
 
-            if (nextCount<MAX_PLAYS) {
-                audio.currentTime=0;
+            if (nextCount < MAX_PLAYS) {
+                audio.currentTime = 0;
                 audio.play().then(updateBtn).catch(updateBtn);
-            }else{
+            } else {
                 localStorage.setItem("gradMusicPlaying", "false");
                 localStorage.setItem("gradMusicTime", "0");
                 updateBtn();
             }
-        })
+        });
 
         const setTime = () => {
             if (!Number.isNaN(savedTime) && savedTime > 0) {
@@ -80,6 +82,8 @@
 
         function unlock() {
             if (localStorage.getItem("gradMusicPlaying") !== "true" || getPlayCount() >= MAX_PLAYS) return;
+            if (!audio.paused) return;
+
             audio.play().then(() => {
                 updateBtn();
                 document.removeEventListener("pointerdown", unlock);

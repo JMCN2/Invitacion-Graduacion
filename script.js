@@ -3,7 +3,8 @@ const sealButton = document.getElementById("sealButton");
 const bgMusic = document.getElementById("bg-music");
 const musicToggle = document.getElementById("music-toggle");
 
-const MAX_PLAYS=2;
+const MAX_PLAYS = 2;
+const SCRIPT_URL = "https://script.google.com/macros/s/TU_URL_DE_APPS_SCRIPT/exec";
 let isNavigating = false;
 
 function getPlayCount() {
@@ -22,9 +23,12 @@ function updateMusicButton() {
 function startMusic() {
     if (!bgMusic) return Promise.resolve();
     bgMusic.volume = 0.65;
+    setPlayCount(0);
+    localStorage.setItem("gradMusicTime", "0");
+    localStorage.setItem("gradMusicPlaying", "true");
+
     return bgMusic.play()
         .then(() => {
-            localStorage.setItem("gradMusicPlaying", "true");
             updateMusicButton();
         })
         .catch(() => {
@@ -37,7 +41,7 @@ if (bgMusic) {
         const nextCount = getPlayCount() + 1;
         setPlayCount(nextCount);
 
-        if (nextCount <= MAX_PLAYS) {
+        if (nextCount < MAX_PLAYS) {
             bgMusic.currentTime = 0;
             bgMusic.play().then(updateMusicButton).catch(updateMusicButton);
         } else {
@@ -75,8 +79,9 @@ if (sealButton && envelopeWrapper) {
         envelopeWrapper.classList.add("open");
 
         setTimeout(() => {
-            if (bgMusic) {
+            if (bgMusic && !bgMusic.paused) {
                 localStorage.setItem("gradMusicTime", String(bgMusic.currentTime || 0));
+                localStorage.setItem("gradMusicPlaying", "true");
             }
             window.location.href = "componentes/invitacion-final.html";
         }, 2400);
@@ -87,19 +92,19 @@ function initVisitCounter() {
     const counterEl = document.getElementById("visit-counter");
     if (!counterEl) return;
 
-    const namespace = "promocion-2026-juan-pablo-ii-tarija";
-    const key = "invitacion-graduacion-global";
-    const url = `https://api.counterapi.dev/v1/${encodeURIComponent(namespace)}/${encodeURIComponent(key)}/up`;
+    if (!SCRIPT_URL || SCRIPT_URL.includes("TU_URL_DE_APPS_SCRIPT")) {
+        counterEl.textContent = "Visitas totales: —";
+        return;
+    }
 
-    fetch(url)
+    fetch(SCRIPT_URL)
         .then((res) => {
-            if (!res.ok) throw new Error("Error de red");
+            if (!res.ok) throw new Error("Error al consultar visitas");
             return res.json();
         })
         .then((data) => {
-            const total = typeof data.count === "number" ? data.count : data.value;
-            if (typeof total === "number") {
-                counterEl.textContent = `Visitas totales: ${total}`;
+            if (typeof data.count === "number") {
+                counterEl.textContent = `Visitas totales: ${data.count}`;
             } else {
                 counterEl.textContent = "Visitas totales: 0";
             }
