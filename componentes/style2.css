@@ -33,7 +33,7 @@ body {
 
 .invitation-container {
     width: 100%;
-    max-width: 720px;
+    max-width: 620px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -67,7 +67,7 @@ body {
 
 .top-left {
     top: -16px;
-    left: -16px;
+    left: 0px;
 }
 
 .bottom-right {
@@ -404,4 +404,12 @@ body {
         padding: 7px 13px;
         font-size: 0.72rem;
     }
+}
+
+.card:first-child {
+    width: 100%;
+    max-width: 620px; /* Cambia este valor para hacerla más angosta o más ancha */
+    min-height: 720px; /* Opcional: fuerza una altura mínima mayor */
+    margin: 0 auto;
+    padding: 36px 28px; /* Cambia el relleno interno (arriba/abajo y lados) */
 }
