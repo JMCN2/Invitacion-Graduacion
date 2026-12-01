@@ -4,7 +4,7 @@ const bgMusic = document.getElementById("bg-music");
 const musicToggle = document.getElementById("music-toggle");
 
 const MAX_PLAYS = 2;
-const SCRIPT_URL = "https://script.google.com/macros/s/TU_URL_DE_APPS_SCRIPT/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby3krVKK8dZjzsxx-nswN0347XBY2x-XSMNSqd32OKkQ0DiDBnufbEGgw270fgPaKWF/exec";
 let isNavigating = false;
 
 function getPlayCount() {
@@ -92,18 +92,13 @@ function initVisitCounter() {
     const counterEl = document.getElementById("visit-counter");
     if (!counterEl) return;
 
-    if (!SCRIPT_URL || SCRIPT_URL.includes("TU_URL_DE_APPS_SCRIPT")) {
-        counterEl.textContent = "Visitas totales: —";
-        return;
-    }
-
     fetch(SCRIPT_URL)
         .then((res) => {
-            if (!res.ok) throw new Error("Error al consultar visitas");
+            if (!res.ok) throw new Error("Error HTTP " + res.status);
             return res.json();
         })
         .then((data) => {
-            if (typeof data.count === "number") {
+            if (data && typeof data.count === "number") {
                 counterEl.textContent = `Visitas totales: ${data.count}`;
             } else {
                 counterEl.textContent = "Visitas totales: 0";
