@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graduación 2026 | Unidad Educativa “Juan Pablo II”</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+    <main class="invitation-container">
+
+        <!-- Tarjeta principal con foto de la graduada -->
+        <section class="card hero-card">
+            <img src="../assets/img/rosas1.png" class="corner-floral top-left" alt="">
+            <img src="../assets/img/rosas2.png" class="corner-floral bottom-right" alt="">
+
+            <img src="../assets/img/escudo.png" class="school-crest" alt="Escudo Unidad Educativa Juan Pablo II">
+            <p class="school-name">UNIDAD EDUCATIVA “JUAN PABLO II”</p>
+            <span class="promo-ribbon">PROMOCIÓN 2026</span>
+
+            <!-- Foto de la graduada -->
+            <div class="graduate-photo-frame">
+                <img src="../assets/img/miperfil.png" alt="Foto de la graduada - Promoción 2026" class="graduate-photo">
+            </div>
+
+            <h1 class="graduate-name">Judith Angela Aguilar Nolasco</h1>
+            <p class="quote">
+                “El futuro pertenece a quienes creen en la belleza de sus sueños. Hoy cierro una etapa inolvidable y quiero compartir esta alegría contigo.”
+            </p>
+
+            <div class="parents-box">
+                <p class="parents-label">Con la bendición de Dios y el amor de mis padres:</p>
+                <p class="parents-names">Sra. Elizabeth Sara Nolasco Mendoza</p>
+            </div>
+        </section>
+
+        <!-- Detalles del acto y almuerzo familiar -->
+        <section class="card details-card">
+            <h2 class="section-title">Acto de Graduación &amp; Encuentro Familiar</h2>
+
+            <div class="event-grid">
+                <div class="event-item">
+                    <span class="event-icon">🎓</span>
+                    <h3>Acto de Graduación de Bachilleres y Acto de Clausura</h3>
+                    <p><strong>Fecha:</strong> Sábado 12 de diciembre de 2026</p>
+                    <p><strong>Hora:</strong> 08:30 AM</p>
+                    <p><strong>Lugar:</strong> Instalaciones de la Unidad Educativa “Juan Pablo II”</p>
+                </div>
+
+                <div class="event-item">
+                    <span class="event-icon">🍽️</span>
+                    <h3>Almuerzo Familiar</h3>
+                    <p><strong>Fecha:</strong> Domingo 13 de diciembre de 2026</p>
+                    <p><strong>Lugar:</strong> En un hogar querido de nuestra familia</p>
+                    <p><strong>Vestimenta:</strong> Ropa Casual</p>
+                </div>
+            </div>
+
+            <!-- Imagen responsive de la Unidad Educativa -->
+            <figure class="school-figure">
+                <img src="../assets/img/Colegio.webp" alt="Unidad Educativa Juan Pablo II - Tarija" class="school-photo">
+                <figcaption>Unidad Educativa “Juan Pablo II” — Tarija</figcaption>
+            </figure>
+
+            <div class="map-actions">
+                <a href="https://maps.google.com/?q=Unidad+Educativa+Juan+Pablo+II+Tarija" target="_blank" rel="noopener noreferrer" class="map-btn">
+                    📍 Ubicación de la Unidad Educativa
+                </a>
+                <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="map-btn map-btn-secondary">
+                    🏡 Ubicación del Encuentro
+                </a>
+            </div>
+        </section>
+
+        <!-- Cuenta regresiva -->
+        <section class="card countdown-card">
+            <p class="countdown-status" id="countdown-status">Faltan para el gran día</p>
+            <div class="countdown-grid">
+                <div class="time-box"><span id="cd-days">00</span><small>Días</small></div>
+                <div class="time-box"><span id="cd-hours">00</span><small>Horas</small></div>
+                <div class="time-box"><span id="cd-minutes">00</span><small>Min</small></div>
+                <div class="time-box"><span id="cd-seconds">00</span><small>Seg</small></div>
+            </div>
+        </section>
+
+        <!-- Formulario de registro de asistencia conectado a Google Forms -->
+        <section class="card rsvp-card" id="rsvp-section">
+            <h2 class="section-title">Confirma tu Asistencia</h2>
+            <p class="rsvp-subtitle">Por favor, registra tu nombre completo para acompañarme en este día tan especial.</p>
+
+            <form id="rsvp-form" class="rsvp-form" action="https://docs.google.com/forms/d/e/1FAIpQLSe1yihKhOClgTV7R_sD5TFfYaeEZZvsoSKHRfnV2BHLRyjUIQ/formResponse" method="POST">
+                <label for="guest-fullname" class="sr-only">Nombre completo</label>
+                <input
+                    type="text"
+                    id="guest-fullname"
+                    name="entry.76339189"
+                    class="rsvp-input"
+                    placeholder="Escribe tu nombre completo..."
+                    required
+                    minlength="3"
+                    autocomplete="name"
+                >
+
+                <button type="submit" id="rsvp-submit" class="map-btn rsvp-btn">
+                    ✍️ Registrar mi asistencia
+                </button>
+            </form>
+
+            <p id="rsvp-feedback" class="rsvp-feedback" role="status" aria-live="polite"></p>
+        </section>
+
+    </main>
+
+    <audio id="bg-music" preload="auto" playsinline>
+        <source src="../assets/music/graduacion.mp3" type="audio/mpeg">
+    </audio>
+
+    <button type="button" id="music-toggle" class="music-btn" aria-label="Activar o pausar música">
+        ♪ Música
+    </button>
+
+    <script src="script2.js"></script>
+</body>
+</html>

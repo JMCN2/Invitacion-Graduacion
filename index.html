@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promoción 2026 | Colegio Juan Pablo II</title>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="¡Me Gradúo! Promoción 2026 — Colegio Juan Pablo II">
+    <meta property="og:description" content="Acompáñame a celebrar este logro tan especial. Toca el sello para abrir tu invitación.">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Vista previa para WhatsApp, Facebook y redes sociales -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jmcn2.github.io/Invitacion-Graduacion/">
+    <meta property="og:title" content="Invitación Especial • Promoción 2026">
+    <meta property="og:description" content="Acompáñame en mi graduación. Toca el enlace para abrir tu invitación.">
+    <meta property="og:image" content="https://jmcn2.github.io/Invitacion-Graduacion/assets/img/invitacionimg.webp">
+    <meta property="og:image:type" content="image/webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Imagen de presentación de la invitación de graduación Promoción 2026">
+
+    <!-- Vista previa para X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Invitación Especial • Promoción 2026">
+    <meta name="twitter:description" content="Acompáñame en mi graduación. Toca el enlace para abrir tu invitación.">
+    <meta name="twitter:image" content="https://jmcn2.github.io/Invitacion-Graduacion/assets/img/invitacionimg.webp">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Partículas / destellos decorativos -->
+    <div class="sparkles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <main class="scene">
+
+        <div class="badge-promo">PROMOCIÓN 2026 • JUAN PABLO II</div>
+
+        <div class="envelope-wrapper" id="envelopeWrapper">
+
+            <div class="envelope">
+                <div class="envelope-back"></div>
+
+                <!-- Decoración floral -->
+                <img src="assets/img/flores.png" class="decoracion flor-superior" alt="Flores decorativas">
+                <img src="assets/img/tulipan.png" class="decoracion flor-inferior" alt="Flores decorativas">
+
+                <!-- Carta interior que se desliza al abrir -->
+                <div class="letter">
+                    <div class="letter-content">
+                        <span class="letter-tag">Mis sueños toman vuelo</span>
+                        <span class="letter-title">¡Mi Graduación!</span>
+                        <span class="letter-subtitle">PROMOCIÓN 2026</span>
+                        <img src="assets/img/escudotarjeta.png" class="letter-image" alt="Escudo Colegio Juan Pablo II">
+                    </div>
+                </div>
+
+                <!-- Pliegues del sobre -->
+                <div class="fold-left"></div>
+                <div class="fold-right"></div>
+                <div class="fold-bottom"></div>
+
+                <!-- Solapa superior -->
+                <div class="flap"></div>
+
+                <!-- Sello interactivo -->
+                <button type="button" class="seal-button" id="sealButton" aria-label="Abrir invitación de graduación">
+                    <img src="assets/img/sello.png" class="sello" alt="Sello Promoción 2026">
+                </button>
+            </div>
+
+        </div>
+
+        <p class="scene-caption">Click en el sello</p>
+        <p class="visit-counter" id="visit-counter">Visitas totales: —</p>
+    </main>
+
+    <!-- Audio de fondo -->
+    <audio id="bg-music" preload="auto" playsinline>
+        <source src="assets/music/graduacion.mp3" type="audio/mpeg">
+    </audio>
+
+    <button type="button" id="music-toggle" class="music-btn" aria-label="Activar o pausar música">
+        ♪ Música
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
